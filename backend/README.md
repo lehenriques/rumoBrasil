@@ -4,7 +4,6 @@ Desenvolver um sistema de transações.
 ## 🚀 Links Rápidos
 
 - 📦 [Coleção Insomnia/Postman](../Arquivo%20para%20testar%20api/Insomnia_2025-10-02.yaml)
-- 📖 [Testes](tests/)
 
 ## 📋 Funcionalidades
 
@@ -31,7 +30,7 @@ Desenvolver um sistema de transações.
 
 1. **Clone o repositório**
 ```bash
-git clone <repository-url>
+git clone git@github.com:lehenriques/rumoBrasil.git
 cd rumoBrasil/backend
 ```
 

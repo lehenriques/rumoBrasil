@@ -25,7 +25,12 @@ Desenvolver um sistema de transações.
 
 ### Desenvolvimento Local
 
-1. Clone o repositório
+1. **Clone o repositório**
+```bash
+git clone git@github.com:lehenriques/rumoBrasil.git
+cd rumoBrasil/frontend
+```
+
 2. Instale as dependências:
 
 ```bash
