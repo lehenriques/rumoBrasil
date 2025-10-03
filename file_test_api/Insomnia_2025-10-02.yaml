@@ -1,0 +1,349 @@
+type: collection.insomnia.rest/5.0
+name: Sistema de Transações - Laravel
+meta:
+  id: wrk_9597c1e9cccf460ab526b6c679bc46dd
+  created: 1759416705475
+  modified: 1759416705475
+  description: ""
+collection:
+  - name: Customers
+    meta:
+      id: fld_34eab796651a40c4bee132e72d499e04
+      created: 1696118400000
+      modified: 1696118400000
+      sortKey: -1696118300000
+      description: Customer management endpoints (CRUD)
+    children:
+      - url: "{{ _.base_url }}/api/customers/1"
+        name: Show Customer
+        meta:
+          id: req_4a43cf8c59e84c05bb4da008552561a9
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Get customer details with transaction history
+          sortKey: -1696117900000
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/customers/1"
+        name: Update Customer
+        meta:
+          id: req_657fef743edb41fa93a5a916ea5d16b9
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Update customer information
+          sortKey: -1696117800000
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "João da Silva",
+            	"phone": "11988888888"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/customers"
+        name: Create Customer
+        meta:
+          id: req_ac4f92c83b594f349bbe3f5c4688b54c
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Create a new customer
+          sortKey: -1696118000000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "João Silva",
+            	"email": "joao@example.com",
+            	"cpf": "12345678901",
+            	"phone": "11999999999"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/customers/1"
+        name: Delete Customer
+        meta:
+          id: req_d6bc36df5ac94d6199a6f58a78f95330
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Soft delete a customer
+          sortKey: -1696117700000
+        method: DELETE
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/customers"
+        name: List Customers
+        meta:
+          id: req_f13e9c5b009045449975444fdb19ea51
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Get paginated list of customers
+          sortKey: -1696118100000
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Transactions
+    meta:
+      id: fld_ae416948c06a4132a700a31b0b8e8cc3
+      created: 1696118400000
+      modified: 1696118400000
+      sortKey: -1696118200000
+      description: Transaction management endpoints (Credit/Debit)
+    children:
+      - url: "{{ _.base_url }}/api/transactions"
+        name: Create Debit Transaction
+        meta:
+          id: req_0b762fc4b9a845718e6d3a3dd5d321bd
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Debit from customer balance (requires sufficient funds)
+          sortKey: -1696117400000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"customer_id": 1,
+            	"type": "debit",
+            	"amount": 100.00,
+            	"description": "Saque"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/customers/1/transactions"
+        name: List Customer Transactions
+        meta:
+          id: req_3a82a8afaa024c92bfd157637563656a
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Get paginated list of transactions for a specific customer
+          sortKey: -1696117300000
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/transactions"
+        name: List All Transactions
+        meta:
+          id: req_5cc2999dc04c408cab68b95366f92d88
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Get paginated list of all transactions
+          sortKey: -1696117600000
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/transactions"
+        name: Create Credit Transaction
+        meta:
+          id: req_8bc4734d879a41a4bc09bec0e5952d5b
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Add credit to customer balance
+          sortKey: -1696117500000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"customer_id": 1,
+            	"type": "credit",
+            	"amount": 500.00,
+            	"description": "Depósito inicial"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Authentication
+    meta:
+      id: fld_dae0418d9ddf415990c1d9f18c2bc0e8
+      created: 1696118400000
+      modified: 1696118400000
+      sortKey: -1696118400000
+      description: Admin authentication endpoints
+    children:
+      - url: "{{ _.base_url }}/api/login"
+        name: Login Admin
+        meta:
+          id: req_358b5299d3904bfd8dff07aedf31a512
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Authenticate admin user and get access token
+          sortKey: -1696118400000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"email": "admin@example.com",
+            	"password": "password"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/me"
+        name: Get Current User
+        meta:
+          id: req_ab0749306e3f464fbca5164246b584ed
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Get authenticated user information
+          sortKey: -1696118200000
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/logout"
+        name: Logout
+        meta:
+          id: req_ada5ad0c3d1a489c8e3443fe72d9b150
+          created: 1696118400000
+          modified: 1696118400000
+          isPrivate: false
+          description: Logout and revoke access token
+          sortKey: -1696118300000
+        method: POST
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_af259ad96648f0342e1ca6f3781ef9341f62d1bc
+    created: 1759416705494
+    modified: 1759416705494
+environments:
+  name: Base Environment
+  meta:
+    id: env_8ecf8175d65a42958fc99922e06f484c
+    created: 1696118400000
+    modified: 1759416951781
+    isPrivate: false
+  data:
+    base_url: http://localhost:8082
+    token: 1|FYrFFKv02NNrfaUUyo7ZBJmz0TFBtyx9ByjoBC9v2da73f69
